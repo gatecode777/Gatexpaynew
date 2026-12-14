@@ -13,6 +13,7 @@ const COMPANY_LINKS = [
   { label: "Leadership Team", href: "/about#team" },
   { label: "Contact Us", href: "/contact" },
 ];
+const CLOSE_DELAY_MS = 400;
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -106,6 +107,20 @@ export default function Navbar() {
     setOpenDropdown(null);
     setMobileOpenCategory(null);
   };
+  // Keep the panel open briefly after the cursor leaves so it can reach the panel
+  const closeTimer = useRef(null);
+  const openHover = (key) => {
+    clearTimeout(closeTimer.current);
+    setOpenDropdown(key);
+  };
+  const closeHover = (key) => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(
+      () => setOpenDropdown((c) => (c === key ? null : c)),
+      CLOSE_DELAY_MS
+    );
+  };
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
   const toggleDropdown = (key) => {
     setOpenDropdown((current) => (current === key ? null : key));
   };
@@ -133,10 +148,8 @@ export default function Navbar() {
         <nav className="navbar-links" aria-label="Primary" ref={navRef}>
           <div
             className={`navbar-dropdown navbar-dropdown--solutions ${openDropdown === "solutions" ? "open" : ""}`}
-            onMouseEnter={() => setOpenDropdown("solutions")}
-            onMouseLeave={() =>
-              setOpenDropdown((c) => (c === "solutions" ? null : c))
-            }
+            onMouseEnter={() => openHover("solutions")}
+            onMouseLeave={() => closeHover("solutions")}
           >
             <Link
               href="/services"
@@ -158,10 +171,8 @@ export default function Navbar() {
 
           <div
             className={`navbar-dropdown ${openDropdown === "company" ? "open" : ""}`}
-            onMouseEnter={() => setOpenDropdown("company")}
-            onMouseLeave={() =>
-              setOpenDropdown((c) => (c === "company" ? null : c))
-            }
+            onMouseEnter={() => openHover("company")}
+            onMouseLeave={() => closeHover("company")}
           >
             <button
               className="navbar-link-trigger"
