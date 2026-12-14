@@ -15,6 +15,7 @@ const TEAM = [
     role: "Chief Financial Officer",
     bio: "Financial strategist ensuring sustainable company growth, robust risk management, and strict adherence to industry compliance.",
     image: "/assets/about-us/team-govind-jain.jpg",
+    imagePosition: "46% 15%", // centers the subject horizontally in the crop
     linkedin: "https://linkedin.com/company/gatexpay",
     instagram: "https://instagram.com/gatexpay",
     x: "https://x.com/gatexpay",
@@ -62,6 +63,7 @@ export default function TeamSection() {
                   fill
                   sizes="(max-width: 768px) 100vw, 240px"
                   className="about-team-card-img"
+                  style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
                 />
               </div>
 
