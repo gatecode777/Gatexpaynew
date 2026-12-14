@@ -14,7 +14,7 @@ const TEAM = [
     name: "Govind Jain",
     role: "Chief Financial Officer",
     bio: "Financial strategist ensuring sustainable company growth, robust risk management, and strict adherence to industry compliance.",
-    image: "/assets/about_us/images/img_eb0c79c77d.png",
+    image: "/assets/about-us/team-govind-jain.jpg",
     linkedin: "https://linkedin.com/company/gatexpay",
     instagram: "https://instagram.com/gatexpay",
     x: "https://x.com/gatexpay",
