@@ -204,7 +204,8 @@ export default function Footer() {
                 />
                 <span>+91 8502888838</span>
               </a>
-              <a href="mailto:info@gatecode.in" className="footer-contact-item">
+        
+              <a href="mailto:info@gatexpay.in" className="footer-contact-item">
                 <Image
                   src="/assets/images/icon-mail.svg"
                   alt=""
@@ -213,6 +214,7 @@ export default function Footer() {
                   aria-hidden="true"
                 />
                 <span>info@gatecode.in</span>
+                <span>info@gatexpay.in</span>
               </a>
             </address>
 
