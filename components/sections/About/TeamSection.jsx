@@ -5,7 +5,8 @@ const TEAM = [
     name: "Vansh Chaudhary",
     role: "Chief Executive Officer",
     bio: "Visionary leader driving innovation, strategic partnerships, and the overarching technological roadmap at GateXPay.",
-    image: "/assets/about_us/images/img_a233d47b2e.png",
+    image: "/assets/about-us/team-vansh-chaudhary.jpg",
+    imagePosition: "52% 15%", // centers the subject horizontally and preserves headroom
     linkedin: "https://linkedin.com/company/gatexpay",
     instagram: "https://instagram.com/gatexpay",
     x: "https://x.com/gatexpay",
