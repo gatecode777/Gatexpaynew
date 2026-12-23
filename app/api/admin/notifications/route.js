@@ -2,15 +2,14 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { Enquiry } from "@/models/enquiry.model";
 import { CookieConsent } from "@/models/cookie-consent.model";
-import { verifyAdminToken, COOKIE_NAME } from "@/lib/auth";
+import { authenticateAdminRequest } from "@/lib/auth";
 export async function GET(req) {
   try {
-    const token = req.cookies.get(COOKIE_NAME)?.value;
-    const session = token ? await verifyAdminToken(token) : null;
-    if (!session) {
+    const auth = await authenticateAdminRequest(req, ["superadmin", "admin"]);
+    if (!auth.authorized) {
       return NextResponse.json(
-        { success: false, error: "Unauthorized" },
-        { status: 401 }
+        { success: false, error: auth.error },
+        { status: auth.status }
       );
     }
     await connectDB();
@@ -82,12 +81,11 @@ export async function GET(req) {
 }
 export async function PATCH(req) {
   try {
-    const token = req.cookies.get(COOKIE_NAME)?.value;
-    const session = token ? await verifyAdminToken(token) : null;
-    if (!session) {
+    const auth = await authenticateAdminRequest(req, ["superadmin", "admin"]);
+    if (!auth.authorized) {
       return NextResponse.json(
-        { success: false, error: "Unauthorized" },
-        { status: 401 }
+        { success: false, error: auth.error },
+        { status: auth.status }
       );
     }
     await connectDB();
