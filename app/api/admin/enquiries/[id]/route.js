@@ -44,7 +44,7 @@ export async function PATCH(req, { params }) {
     const updated = await Enquiry.findByIdAndUpdate(
       id,
       { $set: parsed.data },
-      { new: true }
+      { returnDocument: "after" }
     ).lean();
 
     if (!updated) {

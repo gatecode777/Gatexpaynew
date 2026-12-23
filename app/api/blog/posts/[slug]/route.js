@@ -9,7 +9,7 @@ export async function GET(_req, { params }) {
     const post = await BlogPost.findOneAndUpdate(
       { slug: slug.toLowerCase(), status: "published", isDeleted: false },
       { $inc: { views: 1 } },
-      { new: true }
+      { returnDocument: "after" }
     ).populate("category", "name slug")
       .lean();
     if (!post) {
