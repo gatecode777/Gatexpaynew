@@ -1,6 +1,6 @@
 "use client";
-import React, { useMemo } from "react";
-export default function MorningCard() {
+import React, { memo, useMemo } from "react";
+function MorningCard() {
   const todayFormatted = useMemo(() => {
     return new Date().toLocaleDateString("en-IN", {
       weekday: "long",
@@ -54,3 +54,4 @@ export default function MorningCard() {
     </div>
   );
 }
+export default memo(MorningCard);

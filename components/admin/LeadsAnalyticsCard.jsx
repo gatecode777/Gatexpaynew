@@ -1,6 +1,7 @@
 "use client";
-import React, { useState } from "react";
-export default function LeadsAnalyticsCard({ chartBars, stats }) {
+import React, { memo, useState } from "react";
+import TableSkeleton from "@/components/admin/TableSkeleton";
+function LeadsAnalyticsCard({ chartBars, stats, loading }) {
   const [filterPeriod, setFilterPeriod] = useState("Last 30 Days");
   const maxVal = Math.max(...chartBars.map((b) => b.count), 1);
   const hasData = chartBars.length > 0 && chartBars.some((b) => b.count > 0);
@@ -20,7 +21,9 @@ export default function LeadsAnalyticsCard({ chartBars, stats }) {
         </select>
       </div>
 
-      {!hasData ? (
+      {loading ? (
+        <TableSkeleton rows={4} label="Loading analytics" />
+      ) : !hasData ? (
         <div className="analytics-empty-state">
           Not enough data to display analytics.
         </div>
@@ -84,3 +87,4 @@ export default function LeadsAnalyticsCard({ chartBars, stats }) {
     </div>
   );
 }
+export default memo(LeadsAnalyticsCard);

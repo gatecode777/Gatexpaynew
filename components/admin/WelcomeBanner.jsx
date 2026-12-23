@@ -1,7 +1,7 @@
 "use client";
-import React from "react";
+import React, { memo } from "react";
 import Image from "next/image";
-export default function WelcomeBanner() {
+function WelcomeBanner() {
   return (
     <div className="welcome-banner-card">
       <div className="welcome-text-col">
@@ -27,3 +27,4 @@ export default function WelcomeBanner() {
     </div>
   );
 }
+export default memo(WelcomeBanner);

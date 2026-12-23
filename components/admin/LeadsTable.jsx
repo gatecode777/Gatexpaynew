@@ -1,4 +1,5 @@
 "use client";
+import TableSkeleton from "@/components/admin/TableSkeleton";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Search,
@@ -376,8 +377,7 @@ export default function LeadsTable({
             {loading ? (
               <tr>
                 <td colSpan={8} className="dash-table-empty">
-                  <div className="dash-table-loading-spinner" />
-                  <div>Loading merchant enquiries...</div>
+                  <TableSkeleton label="Loading merchant enquiries..." />
                 </td>
               </tr>
             ) : paginatedLeads.length === 0 ? (
@@ -726,6 +726,7 @@ export default function LeadsTable({
 
       {/* ── MOBILE LEADS CARDS VIEW (< 768px) ── */}
       <div className="mobile-lead-cards-view">
+        {loading && <TableSkeleton label="Loading merchant enquiries..." />}
         {paginatedLeads.map((lead) => {
           const isSelected = selectedRowIds.includes(lead._id);
           const initials = lead.fullName

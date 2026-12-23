@@ -12,6 +12,7 @@ export default function MetricCard({
   sparklineColor,
   sparklinePoints,
   onClick,
+  loading,
 }) {
   return (
     <div
@@ -24,7 +25,9 @@ export default function MetricCard({
         <div className={`kpi-icon-wrap ${iconBgClass}`}>{icon}</div>
         <div className="kpi-label-wrap">
           <span className="kpi-label">{label}</span>
-          <span className="kpi-value">{value}</span>
+          <span className="kpi-value">
+            {loading ? <span className="skeleton kpi-value-skeleton" /> : value}
+          </span>
         </div>
       </div>
       <div className="kpi-footer">

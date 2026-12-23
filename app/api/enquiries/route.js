@@ -183,11 +183,7 @@ export async function GET(req) {
     const [
       totalMatching,
       recent,
-      total,
-      newCount,
-      inProgressCount,
-      contactedCount,
-      closedCount,
+      statusCounts,
     ] = await Promise.all([
       Enquiry.countDocuments(query),
       Enquiry.find(query)
@@ -196,12 +192,11 @@ export async function GET(req) {
         .limit(limit)
         .select("-userAgent -ipAddress")
         .lean(),
-      Enquiry.countDocuments(),
-      Enquiry.countDocuments({ status: "new" }),
-      Enquiry.countDocuments({ status: "in_progress" }),
-      Enquiry.countDocuments({ status: "contacted" }),
-      Enquiry.countDocuments({ status: "closed" }),
+      Enquiry.aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }]),
     ]);
+    const total = statusCounts.reduce((sum, s) => sum + s.count, 0);
+    const countOf = (status) =>
+      statusCounts.find((s) => s._id === status)?.count ?? 0;
 
     return NextResponse.json({
       success: true,
@@ -212,10 +207,10 @@ export async function GET(req) {
       totalPages: Math.ceil(totalMatching / limit) || 1,
       stats: {
         total,
-        newLeads: newCount,
-        inProgress: inProgressCount,
-        contacted: contactedCount,
-        closed: closedCount,
+        newLeads: countOf("new"),
+        inProgress: countOf("in_progress"),
+        contacted: countOf("contacted"),
+        closed: countOf("closed"),
       },
       recent,
     });

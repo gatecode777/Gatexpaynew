@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { memo } from "react";
 import Link from "next/link";
 import {
   CreditCard,
@@ -8,7 +8,8 @@ import {
   Landmark,
   ArrowUpRight,
 } from "lucide-react";
-export default function TopServicesCard({ topServices }) {
+import TableSkeleton from "@/components/admin/TableSkeleton";
+function TopServicesCard({ topServices, loading }) {
   return (
     <div className="side-panel-card">
       <div className="side-panel-header">
@@ -18,7 +19,9 @@ export default function TopServicesCard({ topServices }) {
         </Link>
       </div>
 
-      {topServices.length === 0 ? (
+      {loading ? (
+        <TableSkeleton rows={4} label="Loading top services" />
+      ) : topServices.length === 0 ? (
         <div className="side-panel-empty">
           No service requests recorded yet.
         </div>
@@ -59,3 +62,4 @@ export default function TopServicesCard({ topServices }) {
     </div>
   );
 }
+export default memo(TopServicesCard);

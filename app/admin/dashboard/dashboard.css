@@ -5069,6 +5069,12 @@
   }
 }
 
-
-
-
+/* ── Skeletons (first load) ── */
+.dash-skeleton {
+  display: grid;
+  gap: 14px;
+  padding: 12px 0;
+}
+.dash-skeleton .skeleton { height: 20px; }
+.dash-skeleton .skeleton:nth-child(even) { width: 82%; }
+.kpi-value-skeleton { width: 48px; height: 26px; }

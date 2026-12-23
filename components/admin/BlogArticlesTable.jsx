@@ -1,4 +1,5 @@
 "use client";
+import TableSkeleton from "@/components/admin/TableSkeleton";
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import {
@@ -195,8 +196,7 @@ export default function BlogArticlesTable({
             {loading ? (
               <tr>
                 <td colSpan={6} className="dash-table-empty">
-                  <div className="dash-table-loading-spinner" />
-                  <div>Loading published articles...</div>
+                  <TableSkeleton label="Loading published articles..." />
                 </td>
               </tr>
             ) : paginatedPosts.length === 0 ? (
@@ -378,10 +378,7 @@ export default function BlogArticlesTable({
       {/* ── MOBILE CARD VIEW (<= 768px) ── */}
       <div className="mobile-lead-cards-view">
         {loading ? (
-          <div className="mobile-empty-state">
-            <div className="dash-table-loading-spinner" />
-            <div>Loading published articles...</div>
-          </div>
+          <TableSkeleton label="Loading published articles..." />
         ) : paginatedPosts.length === 0 ? (
           <div className="mobile-empty-state">
             <FileText size={28} />

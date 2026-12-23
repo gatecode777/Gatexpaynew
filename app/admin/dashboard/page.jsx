@@ -113,7 +113,7 @@ export default function AdminDashboardPage() {
   // ── FETCH ALL DASHBOARD DATA ───────────────────────────────────────
   const fetchData = useCallback(async () => {
     try {
-      await checkDbHealth();
+      checkDbHealth(); // not awaited: the data below must not wait for the ping
       const [leadsRes, analyticsRes, notifRes, cookieRes, blogRes] =
         await Promise.allSettled([
           fetch("/api/enquiries?limit=100").then((r) => r.json()),
@@ -825,6 +825,7 @@ export default function AdminDashboardPage() {
               {/* Row 2: 4 KPI Cards with Real Dynamic Trends */}
               <section className="dash-kpi-grid">
                 <MetricCard
+                  loading={loading}
                   icon={<Users size={20} className="text-sky-600" />}
                   iconBgClass="bg-blue"
                   label="Total Merchant Leads"
@@ -849,6 +850,7 @@ export default function AdminDashboardPage() {
                 />
 
                 <MetricCard
+                  loading={loading}
                   icon={<Clock size={20} className="text-amber-600" />}
                   iconBgClass="bg-amber"
                   label="New / Pending"
@@ -871,6 +873,7 @@ export default function AdminDashboardPage() {
                 />
 
                 <MetricCard
+                  loading={loading}
                   icon={<CheckCircle2 size={20} className="text-emerald-600" />}
                   iconBgClass="bg-emerald"
                   label="Contacted / Progress"
@@ -895,6 +898,7 @@ export default function AdminDashboardPage() {
                 />
 
                 <MetricCard
+                  loading={loading}
                   icon={<Cookie size={20} className="text-purple-600" />}
                   iconBgClass="bg-purple"
                   label="Cookie Consents (DPDP)"
@@ -980,10 +984,15 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div className="dash-side-col">
-                  <LeadsAnalyticsCard chartBars={chartBars} stats={stats} />
-                  <TopServicesCard topServices={topServices} />
+                  <LeadsAnalyticsCard
+                    chartBars={chartBars}
+                    stats={stats}
+                    loading={loading}
+                  />
+                  <TopServicesCard topServices={topServices} loading={loading} />
                   <RecentActivityCard
                     recentActivities={recentActivities}
+                    loading={loading}
                     onRefresh={fetchData}
                   />
                 </div>

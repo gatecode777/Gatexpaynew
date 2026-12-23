@@ -1,4 +1,5 @@
 "use client";
+import TableSkeleton from "@/components/admin/TableSkeleton";
 import React, { useState, useMemo } from "react";
 import {
   Search,
@@ -198,8 +199,7 @@ export default function CookieConsentsTable({
             {loading ? (
               <tr>
                 <td colSpan={5} className="dash-table-empty">
-                  <div className="dash-table-loading-spinner" />
-                  <div>Loading consent audit logs...</div>
+                  <TableSkeleton label="Loading consent audit logs..." />
                 </td>
               </tr>
             ) : paginatedLogs.length === 0 ? (
@@ -332,10 +332,7 @@ export default function CookieConsentsTable({
       {/* ── MOBILE CARD VIEW (<= 768px) ── */}
       <div className="mobile-lead-cards-view">
         {loading ? (
-          <div className="mobile-empty-state">
-            <div className="dash-table-loading-spinner" />
-            <div>Loading consent audit logs...</div>
-          </div>
+          <TableSkeleton label="Loading consent audit logs..." />
         ) : paginatedLogs.length === 0 ? (
           <div className="mobile-empty-state">
             <Shield size={28} />

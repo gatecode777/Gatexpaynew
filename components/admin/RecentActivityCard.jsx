@@ -1,6 +1,7 @@
 "use client";
-import React from "react";
-export default function RecentActivityCard({ recentActivities, onRefresh }) {
+import React, { memo } from "react";
+import TableSkeleton from "@/components/admin/TableSkeleton";
+function RecentActivityCard({ recentActivities, onRefresh, loading }) {
   return (
     <div className="side-panel-card">
       <div className="side-panel-header">
@@ -10,7 +11,9 @@ export default function RecentActivityCard({ recentActivities, onRefresh }) {
         </button>
       </div>
 
-      {recentActivities.length === 0 ? (
+      {loading ? (
+        <TableSkeleton rows={4} label="Loading recent activity" />
+      ) : recentActivities.length === 0 ? (
         <div className="side-panel-empty">No recent activity.</div>
       ) : (
         <div className="recent-activity-list">
@@ -29,3 +32,4 @@ export default function RecentActivityCard({ recentActivities, onRefresh }) {
     </div>
   );
 }
+export default memo(RecentActivityCard);
