@@ -46,7 +46,7 @@ export async function PATCH(req, { params }) {
     const updated = await BlogPost.findByIdAndUpdate(
       id,
       { $set: updateFields },
-      { new: true }
+      { returnDocument: "after" }
     )
       .populate("category", "name slug")
       .lean();

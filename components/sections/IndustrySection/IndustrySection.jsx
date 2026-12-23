@@ -152,7 +152,8 @@ const INDUSTRY_DATA = {
 };
 const STACK_KEYS = TABS;
 const STACK_PEEK_PX = 8;
-function IndustryCardBody({ data, sizes }) {
+const DEFAULT_CARD_SIZES = "(max-width: 767px) 100vw, (max-width: 1280px) 38vw, 480px";
+function IndustryCardBody({ data, sizes = DEFAULT_CARD_SIZES }) {
   return (
     <>
       <div className="industry-card-img-wrap">

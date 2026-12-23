@@ -45,19 +45,28 @@ function AutoPlayVideo({ src }) {
       }
     };
 
-    tryPlay();
-
     // In case browser policy initially blocks before any user gesture
     const handleGesture = () => {
       if (el && el.paused) {
         tryPlay();
       }
     };
-    window.addEventListener("pointerdown", handleGesture, { once: true });
-    window.addEventListener("scroll", handleGesture, { once: true, passive: true });
-    window.addEventListener("keydown", handleGesture, { once: true });
+    // Download only when close to the viewport, so videos don't compete with the hero
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        obs.disconnect();
+        tryPlay();
+        window.addEventListener("pointerdown", handleGesture, { once: true });
+        window.addEventListener("scroll", handleGesture, { once: true, passive: true });
+        window.addEventListener("keydown", handleGesture, { once: true });
+      },
+      { rootMargin: "400px" }
+    );
+    obs.observe(el);
 
     return () => {
+      obs.disconnect();
       window.removeEventListener("pointerdown", handleGesture);
       window.removeEventListener("scroll", handleGesture);
       window.removeEventListener("keydown", handleGesture);
@@ -67,11 +76,10 @@ function AutoPlayVideo({ src }) {
   return (
     <video
       ref={videoRef}
-      autoPlay
       loop
       muted
       playsInline
-      preload="auto"
+      preload="none"
       className="rel-card-video"
       onLoadedData={(e) => {
         e.currentTarget.muted = true;

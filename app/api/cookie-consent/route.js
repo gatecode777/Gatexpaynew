@@ -62,7 +62,7 @@ export async function POST(req) {
           url: parsed.data.url,
         },
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     );
     return NextResponse.json({
       success: true,
@@ -94,12 +94,14 @@ export async function GET(req) {
     }
 
     await connectDB();
-    const count = await CookieConsent.countDocuments();
-    const recent = await CookieConsent.find()
-      .sort({ updatedAt: -1 })
-      .limit(25)
-      .select("-__v")
-      .lean();
+    const [count, recent] = await Promise.all([
+      CookieConsent.countDocuments(),
+      CookieConsent.find()
+        .sort({ updatedAt: -1 })
+        .limit(25)
+        .select("-__v")
+        .lean(),
+    ]);
     return NextResponse.json({
       success: true,
       status: "active",
