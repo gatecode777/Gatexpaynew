@@ -12,6 +12,8 @@ permissions:
 
 jobs:
   sync:
+    # Manual runs from other branches must not reach the destination repo
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
