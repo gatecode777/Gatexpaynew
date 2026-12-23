@@ -23,7 +23,7 @@ jobs:
       - name: Checkout destination repository
         uses: actions/checkout@v4
         with:
-          repository: gatecodebpo-cmd/gatexpaynew
+          repository: gatecode126-oss/gatexpaynew
           token: ${{ secrets.SYNC_REPO_TOKEN }}
           ref: main
           path: destination
